@@ -82,8 +82,11 @@ function parseMarkdown(src) {
     const mark = raw.match(/^\s*(```|~~~)/);
     if (fence) { if (mark?.[1] === fence) fence = null; return; }
     if (mark && !inComment) { b.flush(); fence = mark[1]; return; }
-    let text = inComment + raw;
+    // "<!--" inside inline code is text, and a "*" bullet is a list item like "-".
+    let text = inComment + raw.replace(/`[^`]*`/g, (code) => code.replace(/<!--/g, '&lt;!--')).replace(/^(\s*)\*(\s)/, '$1-$2');
     inComment = '';
+    // Close the previous block first, so a reviewer tag on this line cannot cover it.
+    if (/^\s*([-+]|\d+[.)])\s|^\s*\||^\s{0,3}#{1,6}\s/.test(text)) b.flush();
     text = text.replace(/<!--([\s\S]*?)-->/g, (_, body) => { b.comment(body, line); return ''; });
     const open = text.indexOf('<!--');
     if (open >= 0) { inComment = text.slice(open) + ' '; text = text.slice(0, open); }
