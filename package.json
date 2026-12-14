@@ -1,0 +1,12 @@
+{
+  "name": "content-quality-gate",
+  "version": "0.1.0",
+  "description": "Zero-dependency pre-publish quality gate for Markdown and HTML content",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "content-quality-gate": "src/cli.js" },
+  "exports": "./src/gate.js",
+  "files": ["src"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

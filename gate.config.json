@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "thin": { "level": "warn", "minWords": 120 },
+    "claims": { "ledger": "examples/claims.json", "maxAgeDays": 180 },
+    "retention": {
+      "files": {
+        "walks.md": { "queries": ["how long to walk a dog"], "sources": ["Example Kennel Guide"] }
+      }
+    }
+  }
+}

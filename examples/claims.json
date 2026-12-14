@@ -1,0 +1,9 @@
+[
+  {
+    "id": "walk-time",
+    "claim": "Fictional demo claim: adult dogs walk 30 minutes a day.",
+    "url": "https://example.org/walks",
+    "quote": "Fictional demo quote.",
+    "checked": "2025-09-01"
+  }
+]
